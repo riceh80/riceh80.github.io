@@ -17,7 +17,9 @@
   --night-2: #a1a1a6;
   --night-3: #1d1d1f;
   --nf: #141414;
-  --font: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --hand: "Patrick Hand", "Comic Sans MS", cursive;
+  --font: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --nav-h: 52px;
   --wide: 1080px;
@@ -321,7 +323,7 @@ body.site-ready .site { visibility: visible; }
 .ink:not([fill]) { fill: none; }
 .ink.thin { stroke-width: 2.2; }
 .ink.red { stroke: #ff5a5f; }
-.hand { font-family: "Caveat", "Comic Sans MS", cursive; font-weight: 700; fill: currentColor; }
+.hand { font-family: var(--hand); font-weight: 700; fill: currentColor; }
 .hand.red-fill { fill: #ff5a5f; }
 
 /* lines draw themselves on when the card scrolls into view */
@@ -401,7 +403,7 @@ body.site-ready .site { visibility: visible; }
 .segmented button[aria-pressed="true"] { background: var(--night-ink); color: var(--ink); }
 .segmented-light { background: rgba(0, 0, 0, .06); }
 .tabs-row { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
-.hand-note { font-family: "Caveat", cursive; font-weight: 700; font-size: 25px; color: var(--red-text); transform: rotate(-4deg); white-space: nowrap; }
+.hand-note { font-family: var(--hand); font-weight: 700; font-size: 25px; color: var(--red-text); transform: rotate(-4deg); white-space: nowrap; }
 .segmented-light button { color: var(--ink-2); }
 .segmented-light button:hover { color: var(--ink); }
 .segmented-light button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
@@ -836,7 +838,7 @@ body.sheet-open { overflow: hidden; }
 .note-br { grid-area: br; justify-self: start; align-self: start; align-items: flex-start; text-align: left; transform: rotate(-3deg); }
 .note-bl .note-arrow, .note-br .note-arrow { order: -1; }
 .note-text {
-  font-family: "Caveat", "Comic Sans MS", cursive;
+  font-family: var(--hand);
   font-weight: 700;
   font-size: clamp(22px, 2.1vw, 29px);
   line-height: 1.05;
@@ -1031,3 +1033,19 @@ a.fun-song[href]:hover .fun-title { text-decoration: underline; text-underline-o
 .tilt.hovering { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1)); }
 .lu-media:hover .media { transform: none; }
 .media-card, .mc-title, .mc-meta { -webkit-font-smoothing: antialiased; }
+
+/* ---------- type: Big Shoulders Display for the big poster headlines, Public Sans for reading, Patrick Hand for notes ---------- */
+.h2, .hero-title, .contact-title, .mc-title, .fun-title, .modal-title, .stat-num, .avatar .mono {
+  font-family: var(--display);
+  font-stretch: normal;
+  letter-spacing: .005em;
+}
+.h2, .hero-title, .contact-title, .modal-title { text-transform: uppercase; font-weight: 800; }
+.h2 { font-size: clamp(42px, 5.8vw, 76px); line-height: .95; }
+.hero-title { font-size: clamp(60px, 9.8vw, 148px); line-height: .9; }
+.contact-title { font-size: clamp(66px, 11vw, 164px); line-height: .88; }
+.mc-title { font-size: clamp(32px, 11.5cqi, 164px); }
+.stat-num { font-size: clamp(62px, 7vw, 104px); }
+.fun-title-sm { font-family: var(--font); font-weight: 700; letter-spacing: -.01em; }
+/* Patrick Hand has one weight; keep it unbolded and sized to sit where Caveat did */
+.hand, .hand-note, .note-text { font-weight: 400; font-size-adjust: .42; }
